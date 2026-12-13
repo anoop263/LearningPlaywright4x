@@ -30,7 +30,7 @@ npx playwright install chromium
 | `tests/02_Test_Annotations/` | Playwright annotations including `skip`, `fixme`, `fail`, and `slow`. |
 | `tests/03_Playwright_Codegen/` | Codegen-style UI interactions and assertions against TTACart. |
 | `tests/04_BCP_Browser_BrowserContext_Page/` | Browser, browser-context, and page setup; parallel tests; and desktop/mobile context configuration. |
-| `tests/05_Locator_Commands/` | Page navigation, VWO login, and Wingify free-trial form validation examples. |
+| `tests/05_Locator_Commands/` | Page navigation, VWO login, Wingify free-trial validation, Katalon demo login, and student login examples; includes an XPath practice image. |
 
 Files ending in `.spec.ts` are discovered by Playwright Test. The standalone `.ts` browser examples in `tests/01_Playwright_Basic/` are not run by `npx playwright test`; they launch their own browsers.
 
@@ -51,7 +51,7 @@ npx playwright test
 Run one test file:
 
 ```bash
-npx playwright test tests/05_Locator_Commands/12_Task_wingify_free-trial.spec.ts
+npx playwright test "tests/05_Locator_Commands/14_Task_Automate Student Login.spec.ts"
 ```
 
 Open Playwright's interactive test UI:
