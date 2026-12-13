@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4f0">
+    <title>Sign in</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #20231f;
+        background: #f5f4f0;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        min-width: 320px;
+        min-height: 100vh;
+        margin: 0;
+        display: grid;
+        place-items: center;
+        padding: 32px 20px;
+        background:
+          radial-gradient(ellipse at 12% 10%, rgba(196, 211, 183, 0.38), transparent 34%),
+          radial-gradient(ellipse at 90% 92%, rgba(235, 206, 177, 0.32), transparent 35%),
+          #f5f4f0;
+      }
+
+      .login-card {
+        width: min(100%, 440px);
+        padding: 48px;
+        border: 1px solid rgba(32, 35, 31, 0.08);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.9);
+        box-shadow: 0 24px 70px rgba(48, 52, 43, 0.1);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 42px;
+        color: #303b2b;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .brand-mark {
+        width: 30px;
+        height: 30px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        background: #34432e;
+        color: #fff;
+        font-size: 17px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(30px, 7vw, 36px);
+        letter-spacing: -0.045em;
+        line-height: 1.15;
+      }
+
+      .intro {
+        margin: 12px 0 32px;
+        color: #73776f;
+        font-size: 15px;
+        line-height: 1.6;
+      }
+
+      .field {
+        margin-bottom: 20px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: #3b4039;
+        font-size: 13px;
+        font-weight: 650;
+      }
+
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        height: 50px;
+        padding: 0 15px;
+        border: 1px solid #dfe2db;
+        border-radius: 10px;
+        outline: none;
+        background: #fff;
+        color: #20231f;
+        font: inherit;
+        transition: border-color 160ms ease, box-shadow 160ms ease;
+      }
+
+      input[type="text"]::placeholder,
+      input[type="password"]::placeholder {
+        color: #a4a79f;
+      }
+
+      input[type="text"]:focus,
+      input[type="password"]:focus {
+        border-color: #697d5e;
+        box-shadow: 0 0 0 3px rgba(105, 125, 94, 0.15);
+      }
+
+      .options {
+        display: flex;
+        align-items: center;
+        margin: 2px 0 25px;
+      }
+
+      .remember {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        margin: 0;
+        color: #555b52;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        accent-color: #34432e;
+      }
+
+      button {
+        width: 100%;
+        min-height: 49px;
+        border: 0;
+        border-radius: 10px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 650;
+        cursor: pointer;
+        transition: background-color 160ms ease, transform 160ms ease;
+      }
+
+      button:active {
+        transform: translateY(1px);
+      }
+
+      .sign-in {
+        background: #34432e;
+        color: #fff;
+      }
+
+      .sign-in:hover {
+        background: #283522;
+      }
+
+      .signup-prompt {
+        margin: 25px 0 0;
+        color: #73776f;
+        font-size: 13px;
+        text-align: center;
+      }
+
+      .sign-up {
+        width: auto;
+        min-height: 0;
+        padding: 4px 2px;
+        background: transparent;
+        color: #34432e;
+        font-size: inherit;
+      }
+
+      .sign-up:hover {
+        color: #697d5e;
+      }
+
+      .message {
+        min-height: 20px;
+        margin: 18px 0 0;
+        color: #596a4f;
+        font-size: 13px;
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      @media (max-width: 480px) {
+        .login-card {
+          padding: 36px 26px;
+          border-radius: 20px;
+        }
+
+        .brand {
+          margin-bottom: 34px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="login-card">
+      <div class="brand" aria-label="Cedar">
+        <span class="brand-mark" aria-hidden="true">c</span>
+        <span>cedar</span>
+      </div>
+      <h1>Welcome back</h1>
+      <p class="intro">Sign in to continue to your account.</p>
+
+      <form id="login-form">
+        <div class="field">
+          <label for="username">Username</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            placeholder="Enter your username"
+            autocomplete="username"
+            required
+          >
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+        </div>
+        <div class="options">
+          <label class="remember" for="remember">
+            <input id="remember" name="remember" type="checkbox">
+            Remember me
+          </label>
+        </div>
+        <button class="sign-in" type="submit">Sign in</button>
+        <p class="signup-prompt">
+          Don't have an account?
+          <button class="sign-up" id="sign-up" type="button">Sign up</button>
+        </p>
+        <p class="message" id="message" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+    <script>
+      const message = document.querySelector("#message");
+
+      document.querySelector("#login-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        message.textContent = "Sign-in is not connected to an account service yet.";
+      });
+
+      document.querySelector("#sign-up").addEventListener("click", () => {
+        message.textContent = "Sign-up is not connected to an account service yet.";
+      });
+    </script>
+  </body>
+</html>

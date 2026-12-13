@@ -1,6 +1,12 @@
 # Learning Playwright 4x
 
-A small TypeScript project for learning browser automation with Playwright. The examples cover a basic Playwright Test, separate browser contexts, direct browser control, and a simple page-navigation test.
+A TypeScript project for learning Playwright browser automation. It includes examples for browser setup, test annotations, codegen, browser contexts, and locator commands, along with a standalone static login page.
+
+## Login page
+
+The root `index.html` is a responsive login-page prototype with username, password, Remember me, and Sign up controls. It is static UI only: there is no account service, and form submissions do not send credentials.
+
+To publish the static page with Vercel, import this repository and use the repository root as the project root. No build command or output directory is required. Pushing changes to GitHub alone does not publish the page.
 
 ## Requirements
 
@@ -9,7 +15,7 @@ A small TypeScript project for learning browser automation with Playwright. The 
 
 ## Setup
 
-Install the project dependencies and the Chromium browser used by the configuration:
+Install the project dependencies and Chromium:
 
 ```bash
 npm ci
@@ -18,18 +24,19 @@ npx playwright install chromium
 
 ## Examples
 
-| File | What it demonstrates |
+| Directory | Topics and examples |
 | --- | --- |
-| `tests/01_example.spec.ts` | A Playwright Test test using the `page` fixture to open `https://playwright.dev/`. A title assertion and a second example are present as commented-out code. |
-| `tests/02_multiple_context.ts` | Launching Chromium directly and creating two independent browser contexts, one for an admin and one for a viewer. Each context opens the VWO login page and is closed before the browser. |
-| `tests/03_normal_pw.ts` | Using the `Browser`, `BrowserContext`, and `Page` types with the Playwright browser API; opens `https://example.com`, logs its title, and closes the page, context, and browser. |
-| `tests/04_tta-verify.spec.ts` | A Playwright Test test that navigates to `https://sdet.live`. |
+| `tests/01_Playwright_Basic/` | Basic Playwright Test usage, standalone browser and context setup, and navigation to a test site. |
+| `tests/02_Test_Annotations/` | Playwright annotations including `skip`, `fixme`, `fail`, and `slow`. |
+| `tests/03_Playwright_Codegen/` | Codegen-style UI interactions and assertions against TTACart. |
+| `tests/04_BCP_Browser_BrowserContext_Page/` | Browser, browser-context, and page setup; parallel tests; and desktop/mobile context configuration. |
+| `tests/05_Locator_Commands/` | Page navigation, VWO login, and Wingify free-trial form validation examples. |
 
-The `.spec.ts` files are discovered by Playwright Test. The two files without `.spec.ts` or `.test.ts` in their names are standalone examples, so `npx playwright test` does not run them. To run those through the test runner, give them recognized test filenames and put their browser actions inside a `test()` block.
+Files ending in `.spec.ts` are discovered by Playwright Test. The standalone `.ts` browser examples in `tests/01_Playwright_Basic/` are not run by `npx playwright test`; they launch their own browsers.
 
 ## Running tests
 
-List the tests Playwright discovers:
+List tests discovered by Playwright:
 
 ```bash
 npx playwright test --list
@@ -44,7 +51,7 @@ npx playwright test
 Run one test file:
 
 ```bash
-npx playwright test tests/01_example.spec.ts
+npx playwright test tests/05_Locator_Commands/12_Task_wingify_free-trial.spec.ts
 ```
 
 Open Playwright's interactive test UI:
@@ -53,11 +60,13 @@ Open Playwright's interactive test UI:
 npx playwright test --ui
 ```
 
-The project configuration in `playwright.config.ts` runs tests with Chromium. The configured HTML report can be opened after a run with:
+The Playwright configuration uses Chromium and the HTML reporter. After a test run, open the report with:
 
 ```bash
 npx playwright show-report
 ```
+
+Some examples navigate to external websites, so their results depend on those sites being available and retaining the expected UI.
 
 ## Continuous integration
 
